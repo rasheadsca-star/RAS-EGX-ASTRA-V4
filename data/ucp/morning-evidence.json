@@ -1,17 +1,23 @@
 {
   "schemaVersion": "rasheed-egx-ucp-morning-evidence/v2",
-  "sessionDate": null,
-  "generatedAt": null,
-  "cairoTime": null,
-  "collectorMinute": null,
+  "sessionDate": "2026-12-03",
+  "generatedAt": "2026-12-03T08:33:05.721Z",
+  "cairoTime": "2026-12-03 10:33",
+  "collectorMinute": 633,
   "latestSourceMinute": null,
   "source": "UCP_DELAY_AWARE_MORNING_COLLECTOR",
-  "sourceMarketGeneratedAt": null,
-  "sourceMarketUpdatedAt": null,
+  "sourceMarketGeneratedAt": "2026-12-01T08:17:08.501Z",
+  "sourceMarketUpdatedAt": "2026-11-12T14:23:59.218Z",
   "sourceTimingModes": [],
   "completeSource": false,
-  "marketCoveragePct": null,
-  "breadth": null,
+  "marketCoveragePct": 0,
+  "breadth": {
+    "observed": 0,
+    "advancers": 0,
+    "decliners": 0,
+    "advancerPct": null,
+    "pass": null
+  },
   "preparedCandidateCount": 0,
   "evidenceByTicker": {},
   "baselineSessions": [],
@@ -32,9 +38,10 @@
     "executionFailsClosed": true
   },
   "notes": [
-    "No morning session has been captured yet under the delay-aware schema.",
-    "A known approximately 15-minute delayed source is evaluated by market-data time, not collector wall-clock time.",
-    "Morning source failure is non-fatal to ASTRA/UCP availability and cannot delete after-close prepared candidates.",
-    "Execution remains fail-closed until complete morning evidence is available."
+    "Morning evidence uses market-data time, not workflow wall-clock time.",
+    "If sourceMarketTime is unavailable, receipt time is shifted by the configured 15-minute feed delay and explicitly marked as inferred.",
+    "Delayed or missing morning data never crashes ASTRA/UCP and never deletes the after-close prepared candidate set.",
+    "Incomplete evidence cannot confirm execution and remains research-only.",
+    "Historical morning baselines are accumulated prospectively; no full-day volume is substituted."
   ]
 }
